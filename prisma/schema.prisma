@@ -1,0 +1,132 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CASHIER)
+  status    Status   @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  orders    Order[]
+}
+
+enum Role {
+  ADMIN
+  CASHIER
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  name          String
+  categoryId    String
+  category      Category       @relation(fields: [categoryId], references: [id])
+  price         Decimal        @db.Decimal(10, 2)
+  stockQuantity Int            @default(0)
+  image         String?
+  description   String?        @db.Text
+  isAvailable   Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  orderItems    OrderItem[]
+  inventoryLogs InventoryLog[]
+  cakePreorders CakePreorder[]
+}
+
+model InventoryLog {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  quantity    Int      // positive for restock, negative for sale/waste
+  type        LogType
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+enum LogType {
+  RESTOCK
+  SALE
+  WASTE
+  ADJUSTMENT
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id])
+  subtotal      Decimal     @db.Decimal(10, 2)
+  tax           Decimal     @db.Decimal(10, 2)
+  total         Decimal     @db.Decimal(10, 2)
+  paymentMethod PaymentType
+  status        OrderStatus @default(COMPLETED)
+  notes         String?     @db.Text
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  items         OrderItem[]
+}
+
+enum PaymentType {
+  CASH
+  CARD
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2) // price at time of purchase
+}
+
+model CakePreorder {
+  id           String         @id @default(cuid())
+  customerName String
+  customerPhone String
+  productId    String
+  product      Product        @relation(fields: [productId], references: [id])
+  pickupDate   DateTime
+  status       PreorderStatus @default(PENDING)
+  notes        String?        @db.Text
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+enum PreorderStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
