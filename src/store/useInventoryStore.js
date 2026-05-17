@@ -6,7 +6,7 @@ const initialLogs = [
   {
     id: "log_1",
     productId: "1",
-    productName: "Sourdough Bread",
+    productName: "Vegetable Patties",
     quantity: 50,
     type: "RESTOCK",
     notes: "Initial baking batch",
@@ -15,7 +15,7 @@ const initialLogs = [
   {
     id: "log_2",
     productId: "3",
-    productName: "Croissant",
+    productName: "Chicken Patties",
     quantity: -2,
     type: "SALE",
     notes: "POS Order #1024",
@@ -24,7 +24,7 @@ const initialLogs = [
   {
     id: "log_3",
     productId: "1",
-    productName: "Sourdough Bread",
+    productName: "Vegetable Patties",
     quantity: -1,
     type: "SALE",
     notes: "POS Order #1024",
@@ -33,7 +33,7 @@ const initialLogs = [
   {
     id: "log_4",
     productId: "2",
-    productName: "Chocolate Cake",
+    productName: "Fish Patties",
     quantity: -1,
     type: "SALE",
     notes: "POS Order #1025",
@@ -42,7 +42,7 @@ const initialLogs = [
   {
     id: "log_5",
     productId: "8",
-    productName: "Apple Pie",
+    productName: "Cream Bun",
     quantity: -2,
     type: "WASTE",
     notes: "Discarded display model after closing time",
@@ -81,7 +81,7 @@ export const useInventoryStore = create(
       clearLogs: () => set({ logs: [] })
     }),
     {
-      name: 'bakery-inventory-storage',
+      name: 'bakery-inventory-storage-v4',
     }
   )
 );

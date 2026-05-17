@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useProductStore } from "@/store/useProductStore";
 import { useCartStore } from "@/store/useCartStore";
@@ -24,7 +24,12 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function POSPage() {
-  const { products } = useProductStore();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const { products, categories } = useProductStore();
   const { items, addItem, removeItem, updateQuantity, clearCart, getTotal, getItemCount } = useCartStore();
   const { addOrder } = useOrderStore();
   const { addLog } = useInventoryStore();
@@ -49,7 +54,9 @@ export default function POSPage() {
     return matchesCategory && matchesSearch;
   });
 
-  const categories = ["All", "Bread", "Cakes", "Pastries", "Drinks", "Snacks"];
+  if (!mounted) {
+    return null;
+  }
 
   // Subtotal & taxes calculation
   const subtotal = getTotal();

@@ -100,8 +100,8 @@ export default function LoginPage() {
           </h2>
           <p className="mt-2 text-sm text-slate-600">
             {mode === "login"
-              ? "Please sign in to your bakery account"
-              : "Register a new account for your bakery"}
+              ? "Please sign in to your Hela POS account"
+              : "Register a new account for your Hela POS"}
           </p>
         </div>
 

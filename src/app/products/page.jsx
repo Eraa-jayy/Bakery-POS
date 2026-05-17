@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useProductStore } from "@/store/useProductStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
@@ -20,6 +20,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function ProductsPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { products, categories, addProduct, updateProduct, deleteProduct, toggleAvailability } = useProductStore();
   const { settings } = useSettingsStore();
   const currencySymbol = settings?.currency || "$";
@@ -33,12 +38,16 @@ export default function ProductsPage() {
   const [formData, setFormData] = useState({
     name: "",
     price: "",
-    category: "Bread",
+    category: "Bakery Items",
     stockQuantity: "",
     description: "",
     image: "🥐",
     isAvailable: true
   });
+
+  if (!mounted) {
+    return null;
+  }
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
@@ -60,7 +69,7 @@ export default function ProductsPage() {
     setFormData({
       name: "",
       price: "",
-      category: "Bread",
+      category: "Bakery Items",
       stockQuantity: "",
       description: "",
       image: "🥐",

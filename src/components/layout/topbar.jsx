@@ -1,7 +1,6 @@
 "use client";
 
-import { Bell, Search, LogOut, Menu } from "lucide-react";
-import { signOut } from "next-auth/react";
+import { Search, Menu } from "lucide-react";
 
 export function Topbar() {
   return (
@@ -24,22 +23,6 @@ export function Topbar() {
       </div>
 
       <div className="flex items-center space-x-6">
-        <button className="relative text-slate-600 hover:text-amber-500 transition-colors">
-          <Bell className="h-6 w-6" />
-          <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
-            3
-          </span>
-        </button>
-
-        <div className="flex items-center space-x-3 border-l pl-6">
-          <button 
-            onClick={() => signOut()}
-            className="flex items-center space-x-2 text-sm font-medium text-slate-600 hover:text-red-600 transition-colors"
-          >
-            <LogOut className="h-4 w-4" />
-            <span>Logout</span>
-          </button>
-        </div>
       </div>
     </header>
   );

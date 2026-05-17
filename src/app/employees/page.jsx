@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useEmployeeStore } from "@/store/useEmployeeStore";
 import { 
@@ -19,6 +19,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function EmployeesPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { employees, addEmployee, updateEmployee, toggleEmployeeStatus, deleteEmployee } = useEmployeeStore();
   
   const [searchQuery, setSearchQuery] = useState("");
@@ -32,6 +37,10 @@ export default function EmployeesPage() {
     email: "",
     role: "CASHIER"
   });
+
+  if (!mounted) {
+    return null;
+  }
 
   const filteredEmployees = employees.filter((emp) => {
     const matchesSearch = emp.name.toLowerCase().includes(searchQuery.toLowerCase()) || 

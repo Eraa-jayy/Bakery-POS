@@ -32,7 +32,7 @@ export function Sidebar() {
       <div className="flex h-20 items-center px-6">
         <Store className="h-8 w-8 text-amber-500" />
         <span className="ml-3 text-xl font-bold tracking-tight text-white">
-          Bakery<span className="text-amber-500">POS</span>
+          Hela<span className="text-amber-500">POS</span>
         </span>
       </div>
       <nav className="flex-1 space-y-1 px-3 py-4">

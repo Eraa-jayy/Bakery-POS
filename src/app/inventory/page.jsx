@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useProductStore } from "@/store/useProductStore";
 import { useInventoryStore } from "@/store/useInventoryStore";
@@ -20,6 +20,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function InventoryPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { products } = useProductStore();
   const { logs, addLog, clearLogs } = useInventoryStore();
   const { settings } = useSettingsStore();
@@ -36,6 +41,10 @@ export default function InventoryPage() {
     quantity: "",
     notes: ""
   });
+
+  if (!mounted) {
+    return null;
+  }
 
   const filteredLogs = logs.filter((log) => {
     const matchesType = selectedType === "All" || log.type === selectedType;

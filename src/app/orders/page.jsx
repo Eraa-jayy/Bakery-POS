@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useOrderStore } from "@/store/useOrderStore";
 import { useInventoryStore } from "@/store/useInventoryStore";
@@ -22,6 +22,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function OrdersPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { orders, updateOrderStatus } = useOrderStore();
   const { addLog } = useInventoryStore();
   const { settings } = useSettingsStore();
@@ -33,6 +38,10 @@ export default function OrdersPage() {
   const [selectedMethod, setSelectedMethod] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState(null);
+
+  if (!mounted) {
+    return null;
+  }
 
   const filteredOrders = orders.filter((order) => {
     const matchesSearch = order.id.includes(searchQuery) || 

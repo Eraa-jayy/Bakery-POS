@@ -24,6 +24,11 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export default function DashboardPage() {
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { orders } = useOrderStore();
   const { products } = useProductStore();
   const { employees } = useEmployeeStore();
@@ -97,6 +102,10 @@ export default function DashboardPage() {
     orders.slice(0, 5),
     [orders]
   );
+
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <DashboardLayout>

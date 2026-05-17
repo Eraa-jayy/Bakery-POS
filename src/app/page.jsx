@@ -19,7 +19,7 @@ export default function Home() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500 text-white shadow-lg shadow-amber-200">
               <ShoppingBag size={24} />
             </div>
-            <span className="text-xl font-bold tracking-tight text-slate-900">Bakery<span className="text-amber-500">POS</span></span>
+            <span className="text-xl font-bold tracking-tight text-slate-900">Hela<span className="text-amber-500">POS</span></span>
           </div>
           <div className="hidden space-x-8 md:flex">
             <Link href="/" className="text-sm font-medium text-slate-600 hover:text-amber-500 transition-colors">Home</Link>
@@ -49,10 +49,10 @@ export default function Home() {
               Now powered by Next.js 16
             </div>
             <h1 className="mx-auto max-w-4xl text-5xl font-extrabold tracking-tight text-slate-900 sm:text-7xl">
-              Modern Point of Sale for <span className="text-amber-500">Modern Bakeries</span>
+              Modern Point of Sale for <span className="text-amber-500">Hela POS</span>
             </h1>
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-slate-600">
-              Streamline your bakery operations with our lightning-fast POS system. 
+              Streamline your retail and food operations with our lightning-fast POS system. 
               Manage inventory, track sales in real-time, and delight your customers with effortless checkout.
             </p>
             <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -78,7 +78,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-6">
             <div className="mb-16 text-center">
               <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Everything you need to grow</h2>
-              <p className="mt-4 text-slate-600">Powerful tools designed specifically for the bakery industry.</p>
+              <p className="mt-4 text-slate-600">Powerful tools designed specifically for the modern food & retail industry.</p>
             </div>
             
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -95,7 +95,7 @@ export default function Home() {
               <FeatureCard 
                 icon={<Package className="text-amber-500" />}
                 title="Inventory Tracking"
-                description="Never run out of flour again. Track ingredients and finished goods automatically."
+                description="Never run out of raw ingredients again. Track goods and finished dishes automatically."
               />
               <FeatureCard 
                 icon={<ShieldCheck className="text-amber-500" />}
@@ -105,7 +105,7 @@ export default function Home() {
               <FeatureCard 
                 icon={<Coffee className="text-amber-500" />}
                 title="Recipe Management"
-                description="Store and manage your secret recipes while tracking costs per batch."
+                description="Store and manage your secret ingredients while tracking costs per batch."
               />
               <FeatureCard 
                 icon={<Zap className="text-amber-500" />}
@@ -119,7 +119,7 @@ export default function Home() {
 
       <footer className="border-t border-slate-100 bg-white py-12">
         <div className="mx-auto max-w-7xl px-6 text-center text-slate-500">
-          <p>© 2026 BakeryPOS Systems. All rights reserved.</p>
+          <p>© 2026 HelaPOS Systems. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { 
@@ -17,6 +17,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function SettingsPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { settings, updateSettings, resetSettings } = useSettingsStore();
   const [activeTab, setActiveTab] = useState("general"); // general, checkout, appearance
   const [alertMessage, setAlertMessage] = useState(null);
@@ -28,6 +33,10 @@ export default function SettingsPage() {
   const [currency, setCurrency] = useState(settings?.currency || "$");
   const [taxRate, setTaxRate] = useState(settings?.taxRate ?? 10);
   const [themeAccent, setThemeAccent] = useState(settings?.themeAccent || "amber");
+
+  if (!mounted) {
+    return null;
+  }
 
   const handleSave = (e) => {
     e.preventDefault();
@@ -62,6 +71,7 @@ export default function SettingsPage() {
 
   const currencyOptions = [
     { label: "US Dollar ($)", value: "$" },
+    { label: "Sri Lankan Rupee (Rs. )", value: "Rs. " },
     { label: "Euro (€)", value: "€" },
     { label: "British Pound (£)", value: "£" },
     { label: "Indian Rupee (₹)", value: "₹" },

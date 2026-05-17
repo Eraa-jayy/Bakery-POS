@@ -2,10 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 const defaultSettings = {
-  storeName: "BakeryPOS Systems",
-  address: "100 Baker Street, San Francisco, CA 94104",
-  phone: "+1 (555) 000-0000",
-  currency: "$",
+  storeName: "HelaPOS Systems",
+  address: "Hela POS, Galle Road, Colombo, Sri Lanka",
+  phone: "+94 11 234 5678",
+  currency: "Rs. ",
   taxRate: 10, // 10% tax
   themeAccent: "amber", // amber, emerald, violet, rose, indigo
 };
@@ -24,7 +24,7 @@ export const useSettingsStore = create(
       resetSettings: () => set({ settings: defaultSettings }),
     }),
     {
-      name: 'bakery-settings-storage',
+      name: 'bakery-settings-storage-v4',
     }
   )
 );

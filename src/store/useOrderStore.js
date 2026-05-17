@@ -7,12 +7,12 @@ const initialOrders = [
     userId: "admin",
     cashierName: "Admin User",
     items: [
-      { id: "3", name: "Croissant", price: 3.25, quantity: 2 },
-      { id: "1", name: "Sourdough Bread", price: 5.50, quantity: 1 }
+      { id: "3", name: "Chicken Patties", price: 185.00, quantity: 2 },
+      { id: "1", name: "Vegetable Patties", price: 155.00, quantity: 1 }
     ],
-    subtotal: 12.00,
-    tax: 1.20,
-    total: 13.20,
+    subtotal: 525.00,
+    tax: 52.50,
+    total: 577.50,
     paymentMethod: "CASH",
     status: "COMPLETED",
     createdAt: new Date(Date.now() - 3 * 3600 * 1000).toISOString(), // 3 hours ago
@@ -22,11 +22,11 @@ const initialOrders = [
     userId: "cashier",
     cashierName: "John Cashier",
     items: [
-      { id: "2", name: "Chocolate Cake", price: 25.00, quantity: 1 }
+      { id: "2", name: "Fish Patties", price: 170.00, quantity: 1 }
     ],
-    subtotal: 25.00,
-    tax: 2.50,
-    total: 27.50,
+    subtotal: 170.00,
+    tax: 17.00,
+    total: 187.00,
     paymentMethod: "CARD",
     status: "COMPLETED",
     createdAt: new Date(Date.now() - 1.5 * 3600 * 1000).toISOString(), // 1.5 hours ago
@@ -36,12 +36,12 @@ const initialOrders = [
     userId: "cashier",
     cashierName: "John Cashier",
     items: [
-      { id: "4", name: "Iced Latte", price: 4.50, quantity: 1 },
-      { id: "5", name: "Blueberry Muffin", price: 3.75, quantity: 2 }
+      { id: "4", name: "Sausage Bun", price: 205.00, quantity: 1 },
+      { id: "5", name: "Fish Bun", price: 215.00, quantity: 2 }
     ],
-    subtotal: 12.00,
-    tax: 1.20,
-    total: 13.20,
+    subtotal: 635.00,
+    tax: 63.50,
+    total: 698.50,
     paymentMethod: "CASH",
     status: "COMPLETED",
     createdAt: new Date(Date.now() - 25 * 60 * 1000).toISOString(), // 25 mins ago
@@ -75,7 +75,7 @@ export const useOrderStore = create(
       clearOrders: () => set({ orders: [] })
     }),
     {
-      name: 'bakery-orders-storage',
+      name: 'bakery-orders-storage-v4',
     }
   )
 );
